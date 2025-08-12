@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Nghĩa - Cửa hàng đồ ăn ngon</title>
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #ffb8b8;
+            --dark-color: #333;
+            --light-color: #f8f9fa;
+            --success-color: #51cf66;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .login-btn {
+            background-color: transparent;
+            color: var(--dark-color);
+            margin-right: 10px;
+        }
+
+        .signup-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 400px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/857bf8c8-66d6-499c-a516-a928da1ec751.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .order-btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .add-to-cart {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff5252;
+        }
+
+        /* Cart Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .cart-items {
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-info img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-quantity button {
+            width: 25px;
+            height: 25px;
+            background-color: #eee;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-item-quantity span {
+            margin: 0 10px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-auth {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab.active {
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #ff5252;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .auth-buttons {
+                margin-top: 15px;
+            }
+
+            .hero-content h2 {
+                font-size: 28px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero-content h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d323cb57-f0f5-42a4-9dd9-5e7c4d6fc323.png" alt="Logo Trang Nghĩa - hình ảnh logo cửa hàng đồ ăn với màu đỏ trắng" />
+                    <h1>Trang Nghĩa</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Trang chủ</a></li>
+                        <li><a href="#menu">Thực đơn</a></li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="login-btn" id="login-btn">Đăng nhập</button>
+                    <button class="signup-btn" id="signup-btn">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Đồ ăn ngon - Giao hàng nhanh</h2>
+            <p>Trang Nghĩa mang đến cho bạn những món ăn chất lượng với hương vị đậm đà, nguyên liệu tươi ngon nhất</p>
+            <button class="order-btn" id="order-now">Đặt hàng ngay</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="menu">
+        <div class="section-title">
+            <h2>Thực đơn của chúng tôi</h2>
+            <p>Chọn món yêu thích của bạn</p>
+        </div>
+        <div class="products">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/03b00204-1959-4694-88c1-516fdd3633cc.png" alt="Phở bò truyền thống - tô phở nóng hổi với thịt bò tái, hành ngò, bánh phở mềm" />
+                </div>
+                <div class="product-info">
+                    <h3>Phở bò</h3>
+                    <p>Phở bò truyền thống với nước dùng đậm đà, thịt bò tươi ngon</p>
+                    <div class="product-price">
+                        <span class="price">45.000đ</span>
+                        <button class="add-to-cart" data-id="1" data-name="Phở bò" data-price="45000">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fc0ed792-a09e-4bef-ba4b-13f951fe52d0.png" alt="Bún chả Hà Nội - bún tươi, chả nướng thơm, nước chấm đậm vị với đĩa rau sống" />
+                </div>
+                <div class="product-info">
+                    <h3>Bún chả</h3>
+                    <p>Bún chả Hà Nội chính hiệu với chả nướng thơm ngon</p>
+                    <div class="product-price">
+                        <span class="price">40.000đ</span>
+                        <button class="add-to-cart" data-id="2" data-name="Bún chả" data-price="40000">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c8a58b1c-ded8-4e0f-a13e-d347b576f0e8.png" alt="Bánh mì thịt - ổ bánh mì giòn tan với thịt nguội, pa tê, rau củ tươi" />
+                </div>
+                <div class="product-info">
+                    <h3>Bánh mì thịt</h3>
+                    <p>Bánh mì giòn thơm với đầy đủ nhân thịt, rau và gia vị</p>
+                    <div class="product-price">
+                        <span class="price">25.000đ</span>
+                        <button class="add-to-cart" data-id="3" data-name="Bánh mì thịt" data-price="25000">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/31dfdafc-00ef-48ae-abb4-27a368d4b0a1.png" alt="Gà rán giòn - miếng gà tẩm bột chiên giòn vàng ươm ăn kèm với sốt" />
+                </div>
+                <div class="product-info">
+                    <h3>Gà rán</h3>
+                    <p>Gà tẩm bột chiên giòn vàng ươm, ăn kèm sốt đặc biệt</p>
+                    <div class="product-price">
+                        <span class="price">55.000đ</span>
+                        <button class="add-to-cart" data-id="4" data-name="Gà rán" data-price="55000">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2cdb2246-e4dd-4f0d-880c-26753364d601.png" alt="Nem rán Hà Nội - những chiếc nem vàng giòn bên trong là nhân thịt và rau củ" />
+                </div>
+                <div class="product-info">
+                    <h3>Nem rán</h3>
+                    <p>Nem rán Hà Nội truyền thống với nhân thịt đậm đà</p>
+                    <div class="product-price">
+                        <span class="price">35.000đ</span>
+                        <button class="add-to-cart" data-id="5" data-name="Nem rán" data-price="35000">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0848dbeb-2a79-437c-98c4-9ad3623a8dfe.png" alt="Chè khúc bạch - chén chè thơm ngon với lớp kem trắng mịn và các topping hấp dẫn" />
+                </div>
+                <div class="product-info">
+                    <h3>Chè khúc bạch</h3>
+                    <p>Chè khúc bạch thơm ngon, mát lạnh cho ngày hè</p>
+                    <div class="product-price">
+                        <span class="price">20.000đ</span>
+                        <button class="add-to-cart" data-id="6" data-name="Chè khúc bạch" data-price="20000">Thêm vào giỏ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container" id="about">
+        <div class="section-title">
+            <h2>Về Trang Nghĩa</h2>
+            <p>Chúng tôi tự hào mang đến hương vị truyền thống</p>
+        </div>
+        <div style="text-align: center; margin-bottom: 60px;">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/90d2b130-b98c-457d-ace4-74e7ab407eb2.png" alt="Không gian cửa hàng Trang Nghĩa - quầy phục vụ hiện đại với nhân viên thân thiện" style="max-width: 100%; border-radius: 10px; margin-bottom: 20px;" />
+            <p style="max-width: 800px; margin: 0 auto; color: #666; line-height: 1.6;">
+                Trang Nghĩa được thành lập từ năm 2010 với mong muốn mang đến những món ăn truyền thống Việt Nam với hương vị đậm đà nhất. Chúng tôi chú trọng từ khâu chọn nguyên liệu đến quá trình chế biến để đảm bảo chất lượng từng món ăn. Với đội ngũ đầu bếp giàu kinh nghiệm và tận tâm, Trang Nghĩa tự hào là điểm đến ẩm thực được yêu thích trong khu vực.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <div class="section-title">
+            <h2>Liên hệ với chúng tôi</h2>
+            <p>Mọi thắc mắc xin vui lòng liên hệ</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px;">
+            <div>
+                <h3 style="margin-bottom: 15px; color: var(--primary-color);">Thông tin liên hệ</h3>
+                <p style="color: #666; margin-bottom: 10px;"><strong>Địa chỉ:</strong> 123 Nguyễn Trãi, Hà Nội</p>
+                <p style="color: #666; margin-bottom: 10px;"><strong>Điện thoại:</strong> 0987.654.321</p>
+                <p style="color: #666; margin-bottom: 10px;"><strong>Email:</strong> info@trangnghia.com</p>
+                <p style="color: #666; margin-bottom: 10px;"><strong>Giờ mở cửa:</strong> 7:00 - 22:00 hàng ngày</p>
+            </div>
+            <div>
+                <h3 style="margin-bottom: 15px; color: var(--primary-color);">Gửi tin nhắn cho chúng tôi</h3>
+                <form>
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" placeholder="Họ và tên" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <input type="email" placeholder="Email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <input type="text" placeholder="Tiêu đề" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <textarea placeholder="Nội dung" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; height: 100px;"></textarea>
+                    </div>
+                    <button type="submit" style="background-color: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Gửi tin nhắn</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Trang Nghĩa</h3>
+                    <p style="color: #bbb; margin-top: 10px;">Mang đến hương vị truyền thống Việt Nam</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="#home">Trang chủ</a></li>
+                        <li><a href="#menu">Thực đơn</a></li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Thông tin</h3>
+                    <ul>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Hướng dẫn đặt hàng</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kết nối với chúng tôi</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Zalo</a></li>
+                        <li><a href="#">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Trang Nghĩa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+        <div class="modal">
+            <span class="close-modal" id="close-cart">&times;</span>
+            <h2>Giỏ hàng của bạn</h2>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items will be added here dynamically -->
+                <p id="empty-cart-message" style="text-align: center; color: #666; padding: 30px 0;">Giỏ hàng đang trống</p>
+            </div>
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span id="cart-total">0đ</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Thanh toán</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-container">
+            <span class="close-auth" id="close-auth">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Đăng nhập</div>
+                <div class="auth-tab" data-tab="signup">Đăng ký</div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="login-form">
+                <form id="login">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mật khẩu</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Đăng nhập</button>
+                    <div class="form-footer">
+                        Bạn chưa có tài khoản? <a href="#" id="show-signup">Đăng ký ngay</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="auth-form" id="signup-form">
+                <form id="signup">
+                    <div class="form-group">
+                        <label for="signup-name">Họ và tên</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Số điện thoại</label>
+                        <input type="tel" id="signup-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Mật khẩu</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Nhập lại mật khẩu</label>
+                        <input type="password" id="signup-confirm" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Đăng ký</button>
+                    <div class="form-footer">
+                        Đã có tài khoản? <a href="#" id="show-login">Đăng nhập ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        // DOM Elements
+        const cartModal = document.getElementById('cart-modal');
+        const closeCartBtn = document.getElementById('close-cart');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const orderNowBtn = document.getElementById('order-now');
+        
+        // Auth modal elements
+        const authModal = document.getElementById('auth-modal');
+        const closeAuthBtn = document.getElementById('close-auth');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const showSignupLink = document.getElementById('show-signup');
+        const showLoginLink = document.getElementById('show-login');
+        const loginForm = document.getElementById('login');
+        const signupForm = document.getElementById('signup');
+        
+        // Open cart modal
+        function openCartModal() {
+            cartModal.classList.add('active');
+        }
+        
+        // Close cart modal
+        function closeCartModal() {
+            cartModal.classList.remove('active');
+        }
+        
+        // Open auth modal
+        function openAuthModal() {
+            authModal.classList.add('active');
+        }
+        
+        // Close auth modal
+        function closeAuthModal() {
+            authModal.classList.remove('active');
+        }
+        
+        // Switch between login and signup tabs
+        function switchAuthTab(tabId) {
+            authTabs.forEach(tab => {
+                if (tab.dataset.tab === tabId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            
+            authForms.forEach(form => {
+                if (form.id === `${tabId}-form`) {
+                    form.classList.add('active');
+                } else {
+                    form.classList.remove('active');
+                }
+            });
+        }
+        
+        // Add to cart function
+        function addToCart(event) {
+            const button = event.target;
+            const productId = button.dataset.id;
+            const productName = button.dataset.name;
+            const productPrice = parseInt(button.dataset.price);
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            openCartModal();
+        }
+        
+        // Update cart UI
+        function updateCart() {
+            // Clear cart items
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartTotalElement.textContent = '0đ';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            checkoutBtn.style.display = 'block';
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                itemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/96e081c5-bc2b-4be0-8624-c322c66c9dee.png" alt="${item.name} - ${item.name} từ thực đơn Trang Nghĩa" />
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p>${item.price.toLocaleString()}đ</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="decrease" data-id="${item.id}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="increase" data-id="${item.id}">+</button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(itemElement);
+                
+                // Add event listeners for quantity buttons
+                const decreaseBtn = itemElement.querySelector('.decrease');
+                const increaseBtn = itemElement.querySelector('.increase');
+                
+                decreaseBtn.addEventListener('click', () => {
+                    updateQuantity(item.id, -1);
+                });
+                
+                increaseBtn.addEventListener('click', () => {
+                    updateQuantity(item.id, 1);
+                });
+            });
+            
+            cartTotalElement.textContent = `${total.toLocaleString()}đ`;
+        }
+        
+        // Update quantity function
+        function updateQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                // Remove item if quantity is 0 or less
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                updateCart();
+            }
+        }
+        
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            alert(`Đặt hàng thành công! Tổng tiền: ${cartTotalElement.textContent}\nCảm ơn bạn đã mua hàng tại Trang Nghĩa!`);
+            cart = [];
+            updateCart();
+            closeCartModal();
+        }
+        
+        // Login function
+        function login(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                alert('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+            
+            // In a real app, you would call your backend here
+            alert(`Đăng nhập thành công với email: ${email}`);
+            closeAuthModal();
+        }
+        
+        // Signup function
+        function signup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const phone = document.getElementById('signup-phone').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm').value;
+            
+            // Basic validation
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                alert('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Mật khẩu không khớp');
+                return;
+            }
+            
+            // In a real app, you would call your backend here
+            alert(`Đăng ký thành công với email: ${email}`);
+            switchAuthTab('login');
+        }
+        
+        // Event listeners
+        closeCartBtn.addEventListener('click', closeCartModal);
+        closeAuthBtn.addEventListener('click', closeAuthModal);
+        checkoutBtn.addEventListener('click', checkout);
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', addToCart);
+        });
+        
+        orderNowBtn.addEventListener('click', openCartModal);
+        loginBtn.addEventListener('click', openAuthModal);
+        signupBtn.addEventListener('click', () => {
+            openAuthModal();
+            switchAuthTab('signup');
+        });
+        
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                switchAuthTab(tab.dataset.tab);
+            });
+        });
+        
+        showSignupLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchAuthTab('signup');
+        });
+        
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchAuthTab('login');
+        });
+        
+        loginForm.addEventListener('submit', login);
+        signupForm.addEventListener('submit', signup);
+        
+        // Initialize cart
+        updateCart();
+    </script>
+</body>
+</html>
+
